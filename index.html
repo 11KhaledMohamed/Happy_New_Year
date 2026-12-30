@@ -150,6 +150,8 @@
         const y = 160 + Math.random() * (box.clientHeight - 160 - maybe.offsetHeight);
         maybe.style.left = x + 'px';
         maybe.style.top = y + 'px';
+        maybe.style.transform = 'scale(' + Math.max(0, 1 - taps / 6) + ')';
+        if (taps >= 6) maybe.style.display = 'none';
       });
 
       yes.addEventListener('click', () => {
