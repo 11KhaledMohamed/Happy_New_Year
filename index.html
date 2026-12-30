@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7d0d1c">
+  <title>The Most Beautiful Girl ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="newyear.css">
+</head>
+<body class="invitation-locked">
+
+  <canvas class="fireworks" id="fireworks" aria-hidden="true"></canvas>
+  <div class="sleigh" aria-hidden="true"><img src="assets/sleigh.svg" alt=""></div>
+  <div class="garland" id="garland" aria-hidden="true"></div>
+
+  <div class="welcome-screen" id="countdownScreen">
+    <div class="welcome-card">
+      <div class="xmas-scene" aria-hidden="true">
+        <img class="tree" src="assets/tree.svg" alt="">
+        <img class="santa" src="assets/santa.svg" alt="">
+        <img class="tree" src="assets/tree.svg" alt="">
+      </div>
+      <p class="welcome-overline">A NEW YEAR MESSAGE</p>
+      <div class="welcome-divider"><span></span>♡<span></span></div>
+      <h1 class="welcome-title">Something special<br><em>at midnight</em></h1>
+      <p class="welcome-copy">فيه رسالة مستنياكي… هتفتح لوحدها الساعة ١٢ 🎆</p>
+      <div class="countdown" role="timer">
+        <div><b id="cdDays">00</b><small>يوم</small></div>
+        <div><b id="cdHours">00</b><small>ساعة</small></div>
+        <div><b id="cdMinutes">00</b><small>دقيقة</small></div>
+        <div><b id="cdSeconds">00</b><small>ثانية</small></div>
+      </div>
+      <button class="enter-invitation" id="soundButton" type="button">فعّلي المزيكا 🎵</button>
+      <p class="welcome-footnote">WITH LOVE, ALWAYS</p>
+    </div>
+  </div>
+
+  <main>
+    <section class="intro" aria-label="الرسالة">
+      <div class="eyebrow">HAPPY NEW YEAR ✦ 2027</div>
+      <div class="letter">
+        <img class="santa-hat" src="assets/santa-hat.svg" alt="">
+        <p id="letterText" dir="auto"></p>
+      </div>
+      <a class="scroll-link" href="#gallery"> 🥰😂التقيل تحت <span>↓</span></a>
+    </section>
+
+    <section class="gallery-section" id="gallery">
+      <div class="section-kicker">OUR LITTLE MOMENTS</div>
+      <h2>حكايتنا في صور ❤️</h2>
+      <p class="section-description">تفاصيل صغيرة، وضحكات كتير، وذكريات غالية.</p>
+      <div class="gallery-grid">
+        <figure class="photo-card photo-tall"><button class="photo-open" type="button" aria-label="عرض الصورة كاملة"><img src="assets/gallery-1.jpg" alt="ذكرى من صورنا"></button></figure>
+        <figure class="photo-card photo-wide"><button class="photo-open" type="button" aria-label="عرض الصورة كاملة"><img src="assets/gallery-2.jpg" alt="ذكرى من صورنا"></button></figure>
+        <figure class="photo-card"><button class="photo-open" type="button" aria-label="عرض الصورة كاملة"><img src="assets/gallery-3.jpg" alt="ذكرى من صورنا"></button></figure>
+        <figure class="photo-card"><button class="photo-open" type="button" aria-label="عرض الصورة كاملة"><img src="assets/gallery-4.jpg" alt="ذكرى من صورنا"></button></figure>
+        <figure class="photo-card photo-wide"><button class="photo-open" type="button" aria-label="عرض الصورة كاملة"><img src="assets/gallery-5.jpg" alt="ذكرى من صورنا"></button></figure>
+        <figure class="photo-card"><button class="photo-open" type="button" aria-label="عرض الصورة كاملة"><img src="assets/gallery-6.jpg" alt="ذكرى من صورنا"></button></figure>
+        <figure class="photo-card"><button class="photo-open" type="button" aria-label="عرض الصورة كاملة"><img src="assets/gallery-7.jpg" alt="ذكرى من صورنا"></button></figure>
+        <figure class="photo-card photo-tall"><button class="photo-open" type="button" aria-label="عرض الصورة كاملة"><img src="assets/gallery-8.jpg" alt="ذكرى من صورنا"></button></figure>
+      </div>
+      <p class="gallery-hint">اضغط على أي صورة عشان تشوفها بحجم أكبر</p>
+    </section>
+
+    <section class="ending">
+      <div class="xmas-scene" aria-hidden="true">
+        <img class="tree" src="assets/tree.svg" alt="">
+        <img class="santa" src="assets/santa.svg" alt="">
+        <img class="tree" src="assets/tree.svg" alt="">
+      </div>
+      <div class="section-kicker"></div>
+      <h2>The Best Is Coming ❤️</h2>
+      <p class="closing-message" dir="ltr">Ever since you came into my life you've turned everything upside down 😂, But I just want you to know that I'm really happy you're in it. </p>
+      <p class="year-wish">كل سنة وإنتي طيبة ✨ 2027</p>
+      <div class="signature">❤️</div>
+    </section>
+  </main>
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="إغلاق">×</button>
+    <img src="" alt="صورة مكبرة">
+  </div>
+  <footer>Made with love</footer>
+
+  <button class="music-toggle" id="musicToggle" type="button" aria-label="تشغيل الموسيقى" aria-pressed="false">
+    <span class="music-icon" aria-hidden="true">♫</span>
+    <span class="music-label">تشغيل الموسيقى</span>
+  </button>
+  <audio id="backgroundMusic" preload="auto" loop playsinline><source src="./assets/background-music.mp3?v=2" type="audio/mpeg"></audio>
+  <script src="message.js"></script>
+  <script src="script.js"></script>
+  <script src="extras.js"></script>
+</body>
+</html>
