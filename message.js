@@ -9,6 +9,7 @@ document.getElementById('letterText').textContent = `
 ويمكن أحسن حاجة حصلتلي في 2026
 هي خطوبتنا،
 وإني فعلاً قررت آخد الخطوة دي  ❤️
+وبجد انتى احسن حاجه حصلتلى اخر فتره 🥰🥰.
 `.trim();
 
 document.getElementById('letterText2').textContent = `
