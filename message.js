@@ -10,3 +10,11 @@ document.getElementById('letterText').textContent = `
 هي خطوبتنا،
 وإني فعلاً قررت آخد الخطوة دي  ❤️
 `.trim();
+
+document.getElementById('letterText2').textContent = `
+يمكن احسن حاجه هتحصل ف السنه اننا سوا ❤️
+
+و ان شاء الله عقبال سنين كتير 🥰❤️
+
+ولو حصل غير كده ف ي رب تكونى مبسوطه ايا كان بتعملى ايه ❤️
+`.trim();
