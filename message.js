@@ -12,7 +12,7 @@ document.getElementById('letterText').textContent = `
 `.trim();
 
 document.getElementById('letterText2').textContent = `
-يمكن احسن حاجه هتحصل ف السنه اننا سوا ❤️
+يمكن احسن حاجه هتحصل ف بدايه 2027 اننا سوا ❤️
 
 و ان شاء الله عقبال سنين كتير 🥰❤️
 
