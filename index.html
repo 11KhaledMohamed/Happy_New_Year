@@ -101,6 +101,70 @@
     <p id="letterText2" dir="auto"></p>
   </div>
 </section>
+    <section class="ask">
+  <style>
+    .ask { padding:60px 20px 80px; text-align:center; }
+    .ask small { color:#f4c95d; letter-spacing:4px; }
+    .ask h2 { font-size:32px; }
+    .ask-box { position:relative; height:300px; max-width:420px; margin:20px auto 0; }
+    .ask-box button { position:absolute; padding:12px 30px; border-radius:999px; font:700 18px "Cairo",sans-serif; cursor:pointer; white-space:nowrap; transition:all .3s ease; }
+    #yesBtn { top:40px; left:calc(50% + 8px); border:0; background:#f4c95d; color:#4d0611; z-index:1; }
+    #maybeBtn { top:40px; left:calc(50% - 112px); border:2px dashed #fff9; background:#4d0611; color:#fff; z-index:2; }
+    #askNote { min-height:60px; font-size:19px; font-weight:700; color:#ffe3a1; }
+  </style>
+  <small dir="ltr">ONE LAST THING</small>
+  <h2>نكمّل 2027 سوا؟</h2>
+  <div class="ask-box" id="askBox">
+    <button type="button" id="yesBtn">أكيد</button>
+    <button type="button" id="maybeBtn">هفكر</button>
+  </div>
+  <p id="askNote" aria-live="polite"></p>
+  <script>
+    (() => {
+      // الكومنتات: غيّرها براحتك
+      const comments = [
+        'تفكري في إيه بس؟ 🤨',
+        'طب فكري تاني 🥺',
+        'الزرار التاني أحلى على فكرة 👀',
+        'أنا مستني هنا على فكرة 😂',
+        'مفيش هروب يا أمنية 😂❤️',
+        'خلاص بقى دوسي أكيد 🥰',
+      ];
+      const box = document.getElementById('askBox');
+      const yes = document.getElementById('yesBtn');
+      const maybe = document.getElementById('maybeBtn');
+      const note = document.getElementById('askNote');
+      let taps = 0;
+
+      maybe.addEventListener('click', () => {
+        note.textContent = comments[Math.min(taps, comments.length - 1)];
+        taps += 1;
+        // أكيد بيكبر كل مرة
+        const step = Math.min(taps, 8);
+        yes.style.fontSize = (18 + step * 4) + 'px';
+        yes.style.padding = (12 + step * 3) + 'px 30px';
+        yes.style.left = '50%';
+        yes.style.transform = 'translateX(-50%)';
+        // هفكر بيهرب لمكان تاني تحت
+        const x = Math.random() * (box.clientWidth - maybe.offsetWidth);
+        const y = 160 + Math.random() * (box.clientHeight - 160 - maybe.offsetHeight);
+        maybe.style.left = x + 'px';
+        maybe.style.top = y + 'px';
+      });
+
+      yes.addEventListener('click', () => {
+        maybe.style.display = 'none';
+        note.textContent = 'كنت عارف ❤️ كل سنة وإحنا سوا 🥰';
+        if (typeof sparkle === 'function') {
+          const r = yes.getBoundingClientRect();
+          for (let i = 0; i < 5; i += 1) {
+            setTimeout(() => sparkle(r.left + Math.random() * r.width, r.top, 50), i * 250);
+          }
+        }
+      });
+    })();
+  </script>
+</section>
   </main>
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <button class="lightbox-close" type="button" aria-label="إغلاق">×</button>
