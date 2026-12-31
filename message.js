@@ -10,7 +10,9 @@ document.getElementById('letterText').textContent = `
 هي خطوبتنا،
 وإني فعلاً قررت آخد الخطوة دي  ❤️
 
-وبجد انتى احسن حاجه حصلتلى اخر فتره ☺️❤️.
+مش عارف ليه حاسس الموضوع فيه سحر عشان عمرى مكنت كده قبل كده مع حد😂😂
+
+بس بجد انتى احسن حاجه حصلتلى اخر فتره ☺️❤️.
 `.trim();
 
 document.getElementById('letterText2').textContent = `
