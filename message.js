@@ -20,4 +20,6 @@ document.getElementById('letterText2').textContent = `
 ولو لا قدر الله حصل حاجه و مكملناش ي رب تكونى مبسوطه و فرحانه دايما ايا كان انتى فين وبتعملى ايه  ❤️
 
 كل سنه وانتى بخير و سعاده 💓
+
+The Most Beautiful Girl Forever❤️,To Me ☺️.
 `.trim();
