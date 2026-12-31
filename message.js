@@ -22,5 +22,5 @@ document.getElementById('letterText2').textContent = `
 
 كل سنه وانتى بخير و سعاده 💓
 
-The Most Beautiful Girl Forever❤️,To Me ☺️.
+The Most Beautiful Girl Forever,To Me☺️❤️.
 `.trim();
