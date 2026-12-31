@@ -182,5 +182,60 @@
   <script src="message.js"></script>
   <script src="script.js"></script>
   <script src="extras.js"></script>
+  <style>
+  .together { margin:50px 18px 0; padding:30px 14px; text-align:center; border:2px solid #f4c95d; border-radius:24px; background:linear-gradient(160deg,#14603a,#0b3b22); box-shadow:0 16px 40px #0007; }
+  .together h2 { margin:0 0 18px; color:#ffe3a1; }
+  .together-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; max-width:420px; margin:0 auto; direction:rtl; }
+  .together-grid div { padding:12px 2px 8px; border-radius:14px; background:#fffaf0; color:#8c1020; }
+  .together-grid b { display:block; font:700 28px "Playfair Display",serif; font-variant-numeric:tabular-nums; }
+  .together p { margin:16px 0 0; color:#fff; font-weight:700; }
+
+  .gallery-grid { display:block !important; column-count:2; column-gap:14px; max-width:760px; margin:0 auto; }
+  @media (min-width:700px) { .gallery-grid { column-count:3; } }
+  .gallery-grid .photo-card { position:relative; display:inline-block; width:100% !important; margin:0 0 24px !important; padding:8px 8px 30px !important; break-inside:avoid; border-radius:4px !important; background:#fffaf0; box-shadow:0 12px 26px #0008 !important; transform:rotate(-2deg); transition:transform .35s, opacity .7s; }
+  .gallery-grid .photo-card:nth-child(even) { transform:rotate(2deg); }
+  .gallery-grid .photo-card:hover { transform:rotate(0) scale(1.03); z-index:2; }
+  .gallery-grid .photo-card img { height:auto !important; border-radius:2px !important; }
+  .gallery-grid .photo-card::before { content:""; position:absolute; top:-9px; left:50%; width:70px; height:20px; margin-left:-35px; background:#f4c95dcc; transform:rotate(-3deg); z-index:1; }
+  .gallery-grid .photo-card::after { content:"♥"; position:absolute; bottom:4px; left:0; right:0; color:#c3172a; font-size:16px; text-align:center; }
+  .gallery-grid .photo-card.waiting { opacity:0; transform:translateY(30px); }
+</style>
+<script>
+  (() => {
+    const gallery = document.querySelector('.gallery-section');
+
+    // عداد الخطوبة
+    const start = new Date('2026-10-19T00:00:00+03:00').getTime();
+    const box = document.createElement('section');
+    box.className = 'together';
+    box.innerHTML = '<h2>بقالنا مخطوبين 💍</h2><div class="together-grid">' +
+      ['يوم', 'ساعة', 'دقيقة', 'ثانية'].map((name) => '<div><b>0</b><small>' + name + '</small></div>').join('') +
+      '</div><p>والعد لسه مكمل ❤️</p>';
+    gallery.before(box);
+    const numbers = box.querySelectorAll('b');
+    const update = () => {
+      const s = Math.max(0, Math.floor((Date.now() - start) / 1000));
+      [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60]
+        .forEach((value, i) => { numbers[i].textContent = value; });
+    };
+    update();
+    setInterval(update, 1000);
+
+    // الصور تظهر واحدة واحدة مع النزول
+    if ('IntersectionObserver' in window) {
+      const watcher = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.remove('waiting');
+          watcher.unobserve(entry.target);
+        });
+      });
+      gallery.querySelectorAll('.photo-card').forEach((card) => {
+        card.classList.add('waiting');
+        watcher.observe(card);
+      });
+    }
+  })();
+</script>
 </body>
 </html>
